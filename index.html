@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c94b7a 50%, #ff1744 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Corazones de fondo animados */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.15;
+            animation: float-up 15s infinite ease-in;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .emoji-header {
+            font-size: 80px;
+            animation: heartBeat 1.5s infinite;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10%, 30% {
+                transform: scale(1.1);
+            }
+            20%, 40% {
+                transform: scale(1.05);
+            }
+        }
+
+        h1 {
+            color: #c94b7a;
+            font-size: 32px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .name {
+            color: #ff1744;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        /* Botones */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            position: relative;
+            min-height: 150px;
+            padding: 10px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            touch-action: manipulation;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d, #ff1744);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(255, 23, 68, 0.4);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #bbb, #888);
+            color: white;
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        /* Pantalla de celebración */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff1744 0%, #ff6b9d 50%, #ffc0cb 100%);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .celebration-content {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            animation: zoomIn 0.8s ease-out;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0);
+            }
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .celebration h1 {
+            font-size: 48px;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .celebration p {
+            font-size: 24px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Confeti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff1744;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Corazones que caen */
+        .falling-heart {
+            position: fixed;
+            font-size: 30px;
+            animation: fall 4s linear infinite;
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .emoji-header {
+                font-size: 60px;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+
+            .celebration h1 {
+                font-size: 32px;
+            }
+
+            .celebration p {
+                font-size: 18px;
+            }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones de fondo -->
+    <div class="floating-hearts" id="bgHearts"></div>
+
+    <!-- Container principal -->
+    <div class="container" id="mainContainer">
+        <div class="emoji-header">💕</div>
+        <h1>Dra. Evelyn</h1>
+        <p class="subtitle" style="font-style: italic; color: #ff1744; font-size: 20px; margin-bottom: 10px;">
+            Amor de mi vida ✨
+        </p>
+        <p class="subtitle">
+            En este día tan especial, quiero hacerte una pregunta importante... 
+            <br><br>
+            <span class="name">¿Quieres ser mi San Valentín? 💖</span>
+        </p>
+        <div class="buttons" id="buttonContainer">
+            <button id="yesBtn" onclick="acceptValentine()">¡Sí, quiero! 💝</button>
+            <button id="noBtn">No 😢</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de celebración -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-content">
+            <h1>¡Sí dijiste que SÍ! 🎉💕</h1>
+            <div class="message-box">
+                <p>
+                    <strong>¡Gracias por decir que SÍ, Amor de mi vida!</strong><br><br>
+                    Acabas de hacer el día más feliz de mi vida. 
+                    No puedo esperar para compartir este San Valentín contigo,
+                    crear momentos inolvidables llenos de amor y seguir construyendo 
+                    nuestra hermosa historia juntos.
+                    <br><br>
+                    Eres mi persona favorita en todo el mundo, mi compañera perfecta,
+                    mi amor verdadero. Cada día a tu lado es un regalo. 💖✨
+                    <br><br>
+                    Con todo mi amor y mi corazón,<br>
+                    <strong>Tu novio, Ing. Cristhian</strong> 💕
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones de fondo
+        function createBackgroundHearts() {
+            const container = document.getElementById('bgHearts');
+            const hearts = ['💕', '💖', '💗', '💝', '💞'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        // Mover el botón NO
+        let moveCount = 0;
+        let lastMoveTime = 0;
+        
+        function moveButton(event) {
+            // Prevenir el comportamiento por defecto en móviles
+            if (event) {
+                event.preventDefault();
+            }
+            
+            const now = Date.now();
+            // Evitar múltiples llamadas muy rápidas
+            if (now - lastMoveTime < 100) return;
+            lastMoveTime = now;
+            
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('buttonContainer');
+            const containerRect = container.getBoundingClientRect();
+            
+            moveCount++;
+            
+            // Hacer el botón más pequeño cada vez
+            const newSize = Math.max(0.3, 1 - (moveCount * 0.12));
+            noBtn.style.transform = `scale(${newSize})`;
+            
+            // Calcular posición aleatoria que no esté en el centro
+            const btnWidth = 100 * newSize;
+            const btnHeight = 60 * newSize;
+            const maxX = containerRect.width - btnWidth - 20;
+            const maxY = containerRect.height - btnHeight - 20;
+            
+            let randomX, randomY;
+            
+            // Asegurar que el botón se mueva a una posición alejada del centro
+            do {
+                randomX = Math.random() * maxX;
+                randomY = Math.random() * maxY;
+            } while (
+                randomX > containerRect.width / 3 && 
+                randomX < (containerRect.width * 2) / 3 &&
+                randomY < 80
+            );
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Cambiar texto del botón
+            const texts = ['No...', '¿Segura? 🥺', 'Piénsalo mejor 💕', '¿De verdad? 😢', 'Dale que sí 💖', 'Vamos... 🙏', '¡Por favor! 💝'];
+            noBtn.textContent = texts[Math.min(moveCount - 1, texts.length - 1)];
+            
+            // Después de varios intentos, hacerlo desaparecer
+            if (moveCount > 10) {
+                noBtn.style.opacity = '0';
+                noBtn.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    noBtn.style.display = 'none';
+                }, 300);
+            }
+        }
+        
+        // Configurar eventos para móvil y escritorio
+        document.addEventListener('DOMContentLoaded', function() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Para móviles - mover el botón ANTES de que se pueda hacer click
+            noBtn.addEventListener('touchstart', function(e) {
+                moveButton(e);
+            }, { passive: false });
+            
+            // También capturar cuando el dedo se acerca (hover en móviles no funciona bien)
+            noBtn.addEventListener('mouseenter', moveButton);
+            
+            // Prevenir el click en el botón NO
+            noBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                moveButton(e);
+            });
+        });
+
+        // Aceptar ser San Valentín
+        function acceptValentine() {
+            const celebration = document.getElementById('celebration');
+            celebration.style.display = 'flex';
+            
+            // Crear confeti
+            createConfetti();
+            
+            // Crear corazones cayendo
+            createFallingHearts();
+            
+            // Reproducir sonido de celebración (opcional)
+            playSound();
+        }
+
+        // Crear confeti
+        function createConfetti() {
+            const colors = ['#ff1744', '#ff6b9d', '#ffc0cb', '#fff', '#ffeb3b', '#ff5722'];
+            
+            for (let i = 0; i < 150; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = -10 + 'px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(confetti);
+                
+                // Eliminar después de la animación
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+
+        // Crear corazones cayendo
+        function createFallingHearts() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💞', '💓'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'falling-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = -50 + 'px';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 6000);
+            }, 300);
+        }
+
+        // Sonido de celebración (opcional)
+        function playSound() {
+            // Crear un tono de celebración simple usando Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const notes = [523.25, 587.33, 659.25, 783.99, 880.00];
+            
+            notes.forEach((freq, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = freq;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime + index * 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + index * 0.1 + 0.5);
+                
+                oscillator.start(audioContext.currentTime + index * 0.1);
+                oscillator.stop(audioContext.currentTime + index * 0.1 + 0.5);
+            });
+        }
+
+        // Inicializar
+        createBackgroundHearts();
+
+        // Hacer que el botón SÍ crezca mientras el NO se achica
+        setInterval(() => {
+            const yesBtn = document.getElementById('yesBtn');
+            if (moveCount > 0 && yesBtn) {
+                const newScale = 1 + (moveCount * 0.08);
+                yesBtn.style.transform = `scale(${Math.min(newScale, 1.5)})`;
+            }
+        }, 500);
+    </script>
+</body>
+</html>
